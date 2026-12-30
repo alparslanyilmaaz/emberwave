@@ -148,8 +148,10 @@ export class AudioEngine {
     const { playing, level } = this.meter;
     const duck = adapt && Number.isFinite(level) ? 1 / (1 + level * 3) : 1;
     const steady = this.#active.steadyRain;
-    const enabled = playing || (steady && continuousRain);
-    const gain = enabled ? scenes[scene].ambience / 100 * (steady ? 1 : duck) : 0;
+    const enabled = playing || this.#active.followsSource || (steady && continuousRain);
+    // Keep room reflections present on loud notes without washing out the stage.
+    const reduction = this.#active.followsSource ? 0.8 + 0.2 * duck : duck;
+    const gain = enabled ? scenes[scene].ambience / 100 * (steady ? 1 : reduction) : 0;
     // Let the fade finish. Restarting it every meter tick leaves an audible tail.
     if (gain === this.#ambienceTarget) return;
     this.#ambienceTarget = gain;

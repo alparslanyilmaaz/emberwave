@@ -11,7 +11,7 @@ export class Effect {
   static get controls() {
     return {
       mix: range('Effect mix', this.mix),
-      ambience: range(this.ambienceLabel ?? 'Ambience', 24),
+      ambience: this.ambienceControl ?? range(this.ambienceLabel ?? 'Ambience', 24),
       ...this.parameters,
     };
   }

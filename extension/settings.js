@@ -1,3 +1,4 @@
+import { SlowedEffect } from './effects/slowed.js';
 import { CampfireEffect } from './effects/fire.js';
 import { RadioEffect } from './effects/radio.js';
 import { StormEffect } from './effects/rain.js';
@@ -12,7 +13,7 @@ export const toneControls = {
 };
 
 export const effects = new Map();
-for (const Effect of [CampfireEffect, RadioEffect, StormEffect, VinylEffect, AcousticEffect]) {
+for (const Effect of [CampfireEffect, RadioEffect, StormEffect, VinylEffect, AcousticEffect, SlowedEffect]) {
   if (effects.has(Effect.id)) throw new Error('Duplicate effect: ' + Effect.id);
   effects.set(Effect.id, Effect);
 }

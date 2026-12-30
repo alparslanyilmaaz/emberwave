@@ -3,7 +3,7 @@
  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#4f2c51"/><stop offset=".62" stop-color="#f17546"/><stop offset="1" stop-color="#ffc866"/></linearGradient>
  <linearGradient id="storm" x2="0" y2="1"><stop stop-color="#141936"/><stop offset=".65" stop-color="#8675c5"/><stop offset="1" stop-color="#ffc2ce"/></linearGradient>
  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#779f99"/><stop offset="1" stop-color="#dfedd4"/></linearGradient>
- <linearGradient id="orbit" x2="1" y2=".6"><stop stop-color="#143147"/><stop offset="1" stop-color="#215f81"/></linearGradient>
+ <linearGradient id="slowed" x2="1" y2=".6"><stop stop-color="#143147"/><stop offset="1" stop-color="#215f81"/></linearGradient>
  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ec6555"/><stop offset=".8" stop-color="#ffc36d"/></linearGradient>
  <path id="pine" d="M0 0l-10 26h5l-11 19h8l-14 19h18v12h8V64h18L8 45h8L5 26h5Z"/>
  <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#48322b"/><circle cx="3" cy="3" r="1.7" fill="#170f16"/></pattern>
@@ -77,13 +77,13 @@
  </g>
 </g>
 <g transform="translate(480 168)" clip-path="url(#frame)">
- <rect width="240" height="168" fill="url(#orbit)"/><rect width="240" height="168" fill="url(#flecks)"/>
- <g transform="rotate(-21 115 73)">
-  <ellipse cx="115" cy="73" rx="99" ry="20" fill="none" stroke="#98dcd8" stroke-width="5"/>
-  <circle cx="115" cy="73" r="51" fill="#61c5be"/>
-  <path fill="#398897" d="M78 38Q120 83 165 61A51 51 0 0 1 78 38"/>
-  <path d="M16 73a99 20 0 0 0 198 0" fill="none" stroke="#ffe0a6" stroke-width="5"/>
+ <rect width="240" height="168" fill="url(#slowed)"/><rect width="240" height="168" fill="url(#flecks)"/>
+ <circle cx="119" cy="68" r="44" fill="#ffbb91"/>
+ <path fill="#307c92" d="M0 54Q46 35 122 73T240 42V168H0Z"/>
+ <path fill="#58b9b8" d="M0 70Q63 114 137 70T240 73V168H0Z"/>
+ <path fill="#194261" d="M0 88Q46 57 118 91T240 65V168H0Z"/>
+ <g stroke="#ffdaa3" stroke-width="4" stroke-linecap="round">
+  <path d="M93 75h44m-27 9h36m-50 9h33m-16 9h18m-23 9h10"/>
  </g>
- <circle cx="46" cy="27" r="9" fill="#efb17f"/>
 </g>
 </svg>

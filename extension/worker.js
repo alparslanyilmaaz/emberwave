@@ -1,3 +1,4 @@
+import { syncSpeed } from './playback.js';
 import { normalize } from './settings.js';
 
 const engine = (op, data = {}) => chrome.runtime.sendMessage({to:'audio', op, ...data});
@@ -43,7 +44,14 @@ async function hasCurrentEngine() {
   return true;
 }
 
-async function handle({op, tab, settings}) {
+async function handle(message) {
+  const result = await dispatch(message);
+  if (!result.error)
+    await syncSpeed(result, message);
+  return result;
+}
+
+async function dispatch({op, tab, settings}) {
   if (op === 'start') {
     settings = normalize(settings);
     if (!chrome.tabCapture?.getMediaStreamId || !chrome.offscreen)
@@ -63,9 +71,9 @@ async function handle({op, tab, settings}) {
     return result;
   }
   if (op === 'ended') {
-    if (!await exists() || (await engine('status')).tab == null)
-      await chrome.action.setBadgeText({text:''});
-    return {};
+    const state = await exists() ? await engine('status') : {};
+    if (state.tab == null) await chrome.action.setBadgeText({text:''});
+    return state;
   }
   if (op === 'settings') {
     // Both ends compare the same canonical values, independent of gallery
@@ -103,5 +111,12 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
 chrome.tabs.onRemoved.addListener(tab => {
   idle = idle.then(async () => {
     if (await exists() && (await engine('status')).tab === tab) await handle({op:'stop'});
+  }).catch(console.warn);
+});
+chrome.tabs.onUpdated.addListener((tab, change) => {
+  if (change.status !== 'complete') return;
+  idle = idle.then(async () => {
+    const { speedTab } = await chrome.storage.session.get('speedTab');
+    if (tab === speedTab) await handle({op:'status', reload:true});
   }).catch(console.warn);
 });

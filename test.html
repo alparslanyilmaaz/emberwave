@@ -1,4 +1,5 @@
 <!doctype html><meta charset="utf-8"><body>Running<script type="module">
+import { setPageSpeed } from './extension/playback.js';
 import { AudioEngine } from './extension/engine.js';
 import { normalize, effects } from './extension/settings.js';
 import { SceneLibrary } from './extension/library.js';
@@ -7,7 +8,7 @@ function libraryTest() {
   const library = new SceneLibrary({scene:'rain', scenes:{rain:{thunder:82}}});
   library.select('vinyl');
   if (!('wear' in library.values)) throw Error('Missing vinyl wear');
-  for (const [old, current] of [['sun','acoustic'],['mist','vinyl']]) {
+  for (const [old, current] of [['sun','acoustic'],['mist','vinyl'],['orbit','slowed']]) {
     const migrated = new SceneLibrary({library:{active:old}});
     if (migrated.current.id !== current) throw Error('Scene migration failed');
   }
@@ -34,6 +35,42 @@ function libraryTest() {
   if (saved.values.ambience !== 68 || saved.data.custom.length) throw Error('Scene isolation failed');
   return 'Gallery, save, edit, reset and delete PASS';
 }
+function playbackTest() {
+  const player = document.createElement('audio');
+  // Simulate a playing element without requiring autoplay permission.
+  Object.defineProperty(player, 'paused', {value:false});
+  player.playbackRate = 1.25;
+  try {
+    setPageSpeed(0.85);
+    document.body.append(player);
+    player.dispatchEvent(new Event('play'));
+    if (player.playbackRate !== 0.85 || player.preservesPitch) throw Error('New player missed');
+    if (!setPageSpeed(0.73) || player.playbackRate !== 0.73) throw Error('Speed update lost');
+    setPageSpeed(null);
+    player.dispatchEvent(new Event('play'));
+    if (player.playbackRate !== 1.25 || !player.preservesPitch) throw Error('Speed not restored');
+    return 'Playback speed and pitch restoration PASS';
+  } finally {
+    setPageSpeed(null);
+    player.remove();
+  }
+}
+
+async function slowedTest() {
+  const rate = 44100;
+  const ctx = new OfflineAudioContext(2, 4 * rate, rate);
+  const src = ctx.createBufferSource();
+  src.buffer = ctx.createBuffer(1, 1, rate);
+  src.buffer.getChannelData(0)[0] = 0.5;
+  new AudioEngine(ctx, src, {scene:'slowed'});
+  src.start(0.3);
+  const result = await ctx.startRendering();
+  const tails = [0,1].map(i => result.getChannelData(i).slice(rate, 2 * rate));
+  if (!tails.every(tail => tail.some(x => Math.abs(x) > 0.00001)) ||
+      !tails[0].some((x, i) => x !== tails[1][i])) throw Error('Missing stereo reverb');
+  return 'Slowed stereo decay PASS';
+}
+
 async function test(scene) {
   const ctx = new OfflineAudioContext(2, 48000*5, 48000);
   const oscillator = ctx.createOscillator();
@@ -58,6 +95,23 @@ async function test(scene) {
   const pass = states.join() === 'false,false,true,true,true,false' && rms(.1)===0 &&
     rms(1)>.02 && tail>.0001 && rms(4.8)<.0001 && data.every(Number.isFinite);
   return [scene, pass?'PASS':'FAIL',states,rms(1),rms(1.6),rms(4.8)].join(' ');
+}
+async function concertTest() {
+  const rate = 48000;
+  const ctx = new OfflineAudioContext(2, rate * 2, rate);
+  const src = ctx.createBufferSource();
+  src.buffer = ctx.createBuffer(2, rate, rate);
+  src.buffer.getChannelData(0)[rate / 2] = 0.6;
+  // A single left-side impulse never opens the playback meter. The room must
+  // still reflect that first sound into the opposite channel and decay.
+  new AudioEngine(ctx, src, {scene:'acoustic'});
+  src.start();
+  const right = (await ctx.startRendering()).getChannelData(1);
+  const energy = (start,end) => right.slice(rate*start,rate*end).reduce((sum,x)=>sum+x*x,0);
+  if (energy(0,0.51)>1e-10 || energy(0.51,0.59)<1e-5 ||
+      energy(0.82,1.05)<1e-6 || energy(1.7,2)>=energy(0.82,1.05)*0.01)
+    throw Error('Acoustic reflections or decay incorrect');
+  return 'Concert room first attack, stereo reflections and decay PASS';
 }
 async function radioTest(drive,level) {
   const ctx = new OfflineAudioContext(2,48000,48000);
@@ -126,7 +180,7 @@ async function switchingTest() {
   fx.tick();
   fx.tick();
   if (!fx.meter.playing || !Number.isFinite(fx.meter.level)) throw Error('Meter poisoned');
-  for (const scene of ['radio','rain','vinyl','acoustic','fire','rain','radio']) {
+  for (const scene of ['radio','rain','vinyl','acoustic','slowed','fire','rain','radio']) {
     raw.scene = scene;
     for (const [key, spec] of Object.entries(effects.get(scene).controls)) {
       for (const value of [spec.min, spec.max, spec.initial]) {
@@ -236,7 +290,7 @@ async function stormTest(cancel = false) {
   return 'Delayed thunder ' + (silent && audible ? 'PASS' : 'FAIL');
 }
 (async()=>{
-  const results=[libraryTest()];
+  const results=[libraryTest(), playbackTest(), await concertTest(), await slowedTest()];
   const legacy = normalize({scene:'radio',radioMix:89,mix:27,drive:85});
   if (legacy.scenes.radio.mix !== 89 || legacy.scenes.fire.mix !== 27 ||
       legacy.scenes.radio.drive !== 85 || normalize(legacy).scenes.radio.drive !== 85)

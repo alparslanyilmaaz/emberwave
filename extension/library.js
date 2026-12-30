@@ -1,9 +1,9 @@
 import { effects, normalize, parameters } from './settings.js';
 
-const builtins = [
-  ...Array.from(effects, ([scene, type]) => ({ id: scene, name: type.label, scene })),
-  { id: 'orbit', name: 'Orbit', scene: 'radio', values: { mix: 14, ambience: 0, drive: 12, bass: 2, treble: 3, echo: 78 } },
-].map(item => ({ ...item, art: item.id, values: parameters(item.scene, item.values) }));
+const builtins = Array.from(effects, ([scene, type]) => ({
+  id: scene, name: type.label, scene, art: scene, values: parameters(scene),
+}));
+const legacyIds = new Map([['sun', 'acoustic'], ['mist', 'vinyl'], ['orbit', 'slowed']]);
 
 // The active audio snapshot travels with its library in one storage write.
 // Editing a copy never overwrites a factory scene or another saved mix.
@@ -17,7 +17,7 @@ export class SceneLibrary {
       .map(item => ({ ...item, values: parameters(item.scene, item.values) }));
     const active = previous?.active ?? this.settings.scene;
     this.data = this.settings.library = {
-      active: active === 'sun' ? 'acoustic' : active === 'mist' ? 'vinyl' : active,
+      active: legacyIds.get(active) ?? active,
       custom,
       changes: previous?.changes ?? { ...this.settings.scenes },
     };
