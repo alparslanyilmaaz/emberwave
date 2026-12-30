@@ -1,0 +1,13 @@
+Emberwave – Music Effects
+SPDX-License-Identifier: GPL-3.0-only
+
+Emberwave's source code, including its tests, is free software. You may
+redistribute it and modify it under version 3 of the GNU General Public
+License as published by the Free Software Foundation.
+
+The program is distributed without any warranty, including the implied
+warranties of merchantability and fitness for a particular purpose.
+See the accompanying LICENSE file for the full terms.
+
+This notice covers the code. It does not grant separate rights to the
+Emberwave name or logo, the artwork, or the bundled audio recordings.
