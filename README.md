@@ -81,6 +81,10 @@ Emberwave processes audio in memory. It doesn’t use the microphone, save recor
 | `scripting` | Control play, pause, speed and pitch on supported pages. |
 | `storage` | Remember your settings locally and track which tab needs its playback speed restored. |
 
+## Contributing
+
+Start from `develop` and choose it as the base for your pull request. The default branch, `master`, holds stable releases. See the [contribution guide](CONTRIBUTING.md) for branch names, testing and releases.
+
 ## Development
 
 The [service worker](extension/worker.js) starts and stops capture. The [offscreen document](extension/audio.js) feeds the tab’s audio into the [Web Audio graph](extension/engine.js). The engine creates each effect the first time you select it and reuses it for the rest of the session.
