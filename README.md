@@ -2,8 +2,6 @@
 
 Emberwave is a Chrome extension that adds audio effects to one browser tab at a time. It runs locally and keeps playing when you close the popup.
 
-For a quiet rain sound behind a song, choose **Storm**, turn **Thunder** down to zero and adjust **Storm level**. If you want the rain to continue between tracks, turn on **Keep rain on during pauses**.
-
 ![Emberwave showing the six scenes and the controls for Storm](artwork/popup.png)
 
 ## Install from source
@@ -17,26 +15,59 @@ Use Chrome 116 or later, or a Chromium browser that supports tab capture and off
 
 To move the effects to another tab, click **Stop effects** first. If you open the popup on a different tab, the sliders still control the original tab. The play/pause button controls the page you’re looking at.
 
-## Scenes
-
-| Scene | What you’ll hear |
-| --- | --- |
-| Campfire | A warmer sound with crickets and a wood fire. **Log crackle** controls the pops from the fire. |
-| Radio | The music and static pass through the same mono amplifier. Raise **Distortion** to push the signal harder. |
-| Storm | Steady rain with occasional thunder. Click **Trigger thunder** to hear an extra strike after a short delay. |
-| Vinyl | **Crackle** adds surface noise. **Record wear** softens the highs and makes the pitch drift. |
-| Acoustic | **Room** adds short stereo reflections. **Body** brings out the lower midrange. |
-| Slowed + Reverb | Playback starts at 85% speed with a lower pitch. Set **Speed** to 100% to keep the reverb at normal speed. |
+## Using the controls
 
 Drag a slider or type a value beside it. Double-click a slider to restore its default. Emberwave remembers the mix for each scene. **Volume** is shared across scenes.
 
+**Effect mix** blends the original audio with the processed sound. At 100% you hear the processed version. At 0% you hear the original, though separate sounds such as rain or record crackle can still play. Click **Stop effects** to turn everything off.
+
 **Reset** appears when you change a setting. It restores the selected mix, volume and the switch shown below the sliders. Other scenes keep their mixes.
+
+## Scenes
+
+### Campfire
+
+The music gets a small bass boost, softer highs and two faint echoes. Three recordings play alongside it. The flames, snapping logs and nighttime insects loop at different lengths, so the same snap lands against a different part of the background each time.
+
+**Ambience** controls all three recordings together. **Log crackle** adjusts just the wood snaps. For a quiet fire behind a podcast, set **Effect mix** to 0% to leave the voices alone, then bring up **Ambience** with **Log crackle** low.
+
+### Radio
+
+The radio combines the left and right channels into mono, mixes in static and sends both through the same virtual amplifier. It cuts deep bass and high frequencies to mimic a small speaker. **Distortion** drives the amplifier harder, so loud notes break up first.
+
+For a weak radio signal, leave **Effect mix** at 100% and raise **Static**. If the vocals get too rough, lower **Distortion**. Turning down **Effect mix** brings back some of the original stereo sound and fades the static along with the radio.
+
+### Storm
+
+Rain plays at a steady level while the music gets a little distortion and room echo. The first strike comes after a few seconds of playback. Later strikes come 17 to 42 seconds apart. Each one combines a sharp crack with a lower rumble that trails off across the stereo field.
+
+**Storm level** controls both rain and thunder. Set **Thunder** to 0% for rain alone. To hear a strike on demand, turn both sliders up and click **Trigger thunder** while audio is playing. There’s a short delay before the sound arrives.
+
+Turn on **Keep rain on during pauses** if you want the rain to continue between tracks. Thunder still follows playback.
+
+### Vinyl
+
+A small, slow pitch change repeats every 1.8 seconds, once per turn of a 33⅓ rpm record. A faster wobble rides on top. **Record wear** increases both movements, softens the treble and adds a little distortion. **Crackle** controls the surface hiss, random dust pops and a faint recurring tick.
+
+Try a track with a sustained piano chord. Set **Crackle** to 0% and raise **Record wear** to hear the pitch wander. For a cleaner record with a little surface noise, turn **Record wear** down and bring **Crackle** up just a few percent.
+
+### Acoustic
+
+The scene simulates a small concert room. Sound from each side of the stage reaches both ears at slightly different times. The first reflections arrive 10 to 69 milliseconds after the direct sound, then blend into a short, soft reverb.
+
+**Room** controls how much of that reflected sound you hear. **Body** adjusts the lower midrange around 215 Hz. On a voice-and-guitar recording, start with **Room** at 0% and raise it until you can hear the room between phrases. If the guitar starts to mask the voice, back off **Body**.
+
+### Slowed + Reverb
+
+**Speed** changes the player’s tempo and pitch together. The default is 85%. **Reverb** adds a long stereo tail that starts just after each note. The high frequencies fade first, so the echo gets darker as it dies away. **Warmth** adds bass and softens the highs in the music itself.
+
+To hear what the reverb does, set **Speed** to 100% and **Warmth** to 0%. Raise **Reverb** during a sparse vocal passage, then lower **Speed** to hear the pitch drop.
+
+Speed control works with accessible audio and video elements on the main page. Embedded players and sites that generate audio directly may still get reverb and warmth without slowing down. Switching scenes or stopping effects restores the player’s previous speed and pitch settings.
 
 ## What gets captured
 
 Emberwave processes everything audible in the selected tab, including speech and ads. It can’t hear a desktop music app or a player on another device. Some protected streams may go silent during capture. Click **Stop effects** to return to normal playback.
-
-Speed control works with accessible audio and video elements on the main page. Embedded players and sites that generate audio directly may still get reverb and warmth without slowing down. Switching scenes or stopping effects restores the player’s previous speed and pitch settings.
 
 ## Privacy and permissions
 
