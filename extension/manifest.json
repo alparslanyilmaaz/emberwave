@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Emberwave",
+  "description": "Listen through a vintage radio, beside a summer fire or in a thunderstorm. Adaptive effects for one tab.",
+  "version": "1.7.1",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "offscreen", "storage", "tabCapture"],
+  "action": {"default_popup": "popup.html", "default_title": "Emberwave"},
+  "background": {"service_worker": "worker.js", "type": "module"}
+}
