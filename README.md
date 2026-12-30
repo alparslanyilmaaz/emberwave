@@ -81,6 +81,10 @@ Emberwave processes audio in memory. It doesn’t use the microphone, save recor
 | `scripting` | Control play, pause, speed and pitch on supported pages. |
 | `storage` | Remember your settings locally and track which tab needs its playback speed restored. |
 
+## Contributing
+
+Start from `develop` and choose it as the base for your pull request. The default branch, `master`, holds stable releases. See the [contribution guide](CONTRIBUTING.md) for branch names, testing and releases.
+
 ## Development
 
 The [service worker](extension/worker.js) starts and stops capture. The [offscreen document](extension/audio.js) feeds the tab’s audio into the [Web Audio graph](extension/engine.js). The engine creates each effect the first time you select it and reuses it for the rest of the session.
@@ -89,13 +93,17 @@ To add a scene, start with [Radio](extension/effects/radio.js) as an example. Ex
 
 ### Run the tests
 
-From the repository root, run
+Use Node.js 24 and npm from the repository root. The first two commands install the test runner and headless Chromium. On Linux, the browser installer may ask for permission to install system libraries.
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1
+npm ci
+npx playwright install --with-deps --only-shell chromium
+npm test
 ```
 
-Open [the test page](http://127.0.0.1:8765/test.html) in Chromium. It renders synthetic audio with `OfflineAudioContext` and checks scene changes, playback detection, reverb decay and saved settings.
+To run just the storm checks, use `npm test -- tests/storm.spec.js`. For one test by name, try `npm test -- -g "rain stays continuous"`.
+
+The [GitHub Actions workflow](.github/workflows/tests.yml) runs the suite on pushes and pull requests to `develop` and `master`. The **Chromium tests** job checks scene settings and player controls, then uses `OfflineAudioContext` to measure audio output. The browser tests use the bundled clips and synthetic signals. They don’t start a real tab capture or need a streaming account.
 
 For a live check, reload the extension, start effects on a playing tab and close the popup. Pause for a few seconds, resume, switch scenes and stop effects. Check that the toolbar badge clears and the player returns to its original speed.
 
