@@ -1,56 +1,63 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Emberwave – Music Effects</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="popup.js"></script>
+	<meta charset="utf-8">
+	<title>Emberwave – Music Effects</title>
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="popup.js"></script>
 </head>
+
 <body>
-  <header>
-    <img src="icons/frame64.png" width="36" height="36" alt="">
-    <div class="brand"><h1 id="title"></h1><small id="version"></small></div>
-    <span id="status">Ready</span>
-  </header>
-  <main>
-    <section id="gallery" aria-label="Scene gallery"></section>
-    <section id="builder" hidden>
-      <label for="name">Name</label>
-      <input id="name" maxlength="24" placeholder="My listening scene" autocomplete="off">
-      <label for="base">Sound</label>
-      <select id="base"></select>
-    </section>
-    <div class="topline">
-      <h2 id="mixTitle"></h2>
-      <button id="strike" hidden disabled>Trigger thunder</button>
-      <button id="edit" hidden>Edit</button>
-      <button id="reset" hidden>Reset</button>
-    </div>
-    <div id="controls"></div>
-    <div id="tone" hidden></div>
-    <div id="actions" hidden>
-      <button id="remove" hidden>Remove</button>
-      <button id="cancel">Cancel</button>
-      <button id="save">Save changes</button>
-    </div>
-    <label class="switch"><span id="switchLabel"></span><input type="checkbox" id="adapt"></label>
-  </main>
-  <footer>
-    <div id="master"></div>
-    <button id="power" disabled>Start on this tab</button>
-    <button id="play" title="Play or pause media on this tab" aria-label="Play or pause">
-      <svg viewBox="0 0 24 20"><path d="M2 3v14l10-7ZM15 3h2v14h-2zm5 0h2v14h-2z"/></svg>
-    </button>
-  </footer>
-  <div id="warning" role="status"></div>
-  <div id="note" role="status"></div>
-  <dialog id="confirmRemoval" aria-labelledby="removeTitle" aria-describedby="removeInfo">
-    <h2 id="removeTitle"></h2>
-    <p id="removeInfo">This permanently deletes the saved scene.</p>
-    <form method="dialog">
-      <button value="cancel" autofocus>Cancel</button>
-      <button value="remove" id="confirmDelete">Remove</button>
-    </form>
-  </dialog>
+	<header>
+		<img src="icons/frame64.png" width="36" height="36" alt="">
+		<div class="brand">
+			<h1 id="title"></h1><small id="version"></small>
+		</div>
+		<span id="status">Ready</span>
+	</header>
+	<main>
+		<section id="gallery" aria-label="Scene gallery"></section>
+		<section id="builder" hidden>
+			<label for="name">Name</label>
+			<input id="name" maxlength="24" placeholder="My listening scene" autocomplete="off">
+			<label for="base">Sound</label>
+			<select id="base"></select>
+		</section>
+		<div class="topline">
+			<h2 id="mixTitle"></h2>
+			<button id="strike" hidden disabled>Trigger thunder</button>
+			<button id="edit" hidden>Edit</button>
+			<button id="reset" hidden>Reset</button>
+		</div>
+		<div id="controls"></div>
+		<div id="tone" hidden></div>
+		<div id="actions" hidden>
+			<button id="remove" hidden>Remove</button>
+			<button id="cancel">Cancel</button>
+			<button id="save">Save changes</button>
+		</div>
+		<label class="switch"><span id="switchLabel"></span><input type="checkbox" id="adapt"></label>
+	</main>
+	<footer>
+		<div id="master"></div>
+		<button id="power" disabled>Start on this tab</button>
+		<button id="play" title="Play or pause media on this tab" aria-label="Play or pause">
+			<svg viewBox="0 0 24 20">
+				<path d="M2 3v14l10-7ZM15 3h2v14h-2zm5 0h2v14h-2z" />
+			</svg>
+		</button>
+	</footer>
+	<div id="warning" role="status"></div>
+	<div id="note" role="status"></div>
+	<dialog id="confirmRemoval" aria-labelledby="removeTitle" aria-describedby="removeInfo">
+		<h2 id="removeTitle"></h2>
+		<p id="removeInfo">This permanently deletes the saved scene.</p>
+		<form method="dialog">
+			<button value="cancel" autofocus>Cancel</button>
+			<button value="remove" id="confirmDelete">Remove</button>
+		</form>
+	</dialog>
 </body>
+
 </html>
