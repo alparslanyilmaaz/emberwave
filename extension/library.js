@@ -23,7 +23,8 @@ export class SceneLibrary {
     };
     this.select(this.current.id);
     const draft = previous?.draft;
-    if (draft && effects.has(draft.scene)) {
+    if (draft && !draft.editing) this.data.draft = draft;
+    if (draft?.editing && this.current.id.startsWith('user-') && effects.has(draft.scene)) {
       this.data.draft = draft;
       this.preview(draft.scene, draft.values);
     }

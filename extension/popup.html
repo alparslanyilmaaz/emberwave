@@ -2,19 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Emberwave</title>
+  <title>Emberwave – Music Effects</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="popup.js"></script>
 </head>
 <body>
   <header>
-    <b><img src="icons/frame64.png" width="30" height="30" alt="">Emberwave</b>
+    <img src="icons/frame64.png" width="36" height="36" alt="">
+    <div class="brand"><h1 id="title"></h1><small id="version"></small></div>
     <span id="status">Ready</span>
   </header>
-  <nav aria-label="Workspace">
-    <button id="browse" aria-controls="gallery" aria-pressed="true">Scenes</button>
-    <button id="create" aria-controls="builder" aria-pressed="false">Create</button>
-  </nav>
   <main>
     <section id="gallery" aria-label="Scene gallery"></section>
     <section id="builder" hidden>
@@ -24,7 +21,7 @@
       <select id="base"></select>
     </section>
     <div class="topline">
-      <h1>Mix</h1>
+      <h2 id="mixTitle"></h2>
       <button id="strike" hidden disabled>Trigger thunder</button>
       <button id="edit" hidden>Edit</button>
       <button id="reset" hidden>Reset</button>
@@ -34,12 +31,12 @@
     <div id="actions" hidden>
       <button id="remove" hidden>Remove</button>
       <button id="cancel">Cancel</button>
-      <button id="save">Save scene</button>
+      <button id="save">Save changes</button>
     </div>
-    <div id="master"></div>
     <label class="switch"><span id="switchLabel"></span><input type="checkbox" id="adapt"></label>
   </main>
   <footer>
+    <div id="master"></div>
     <button id="power" disabled>Start on this tab</button>
     <button id="play" title="Play or pause media on this tab" aria-label="Play or pause">
       <svg viewBox="0 0 24 20"><path d="M2 3v14l10-7ZM15 3h2v14h-2zm5 0h2v14h-2z"/></svg>

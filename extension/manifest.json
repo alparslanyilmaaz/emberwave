@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Emberwave",
+  "name": "Emberwave – Music Effects",
   "description": "Listen through a vintage radio, beside a summer fire or in a thunderstorm. Adaptive effects for one tab.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "icons": {
     "16": "icons/menu16.png",
     "32": "icons/frame32.png",
@@ -14,7 +14,7 @@
   "permissions": ["activeTab", "scripting", "offscreen", "storage", "tabCapture"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Emberwave",
+    "default_title": "Emberwave – Music Effects",
     "default_icon": {
       "16": "icons/menu16.png",
       "32": "icons/frame32.png",

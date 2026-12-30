@@ -1,4 +1,4 @@
-# Emberwave
+# Emberwave – Music Effects
 
 Emberwave processes the audio from one browser tab locally. It targets Chrome 116+ and Chromium browsers with the same Manifest V3 tabCapture and offscreen APIs. Firefox and Safari require different capture implementations.
 
@@ -21,15 +21,15 @@ If you open Emberwave on a different tab, the mix controls still affect the orig
 
 Playback on the Spotify desktop app, another device or another tab is outside this audio path. Protected playback may be silent or unavailable. If that happens, stop effects. Browser-internal pages are unsupported.
 
-## Scenes and Create
+## Scenes
 
 Select an illustrated tile to switch sounds. The gallery includes Campfire, Radio, Storm, Vinyl (warm record playback with crackle), Acoustic (a small room with natural reflections) and Slowed + Reverb. Tiles remember their mixes independently, including those that share the same underlying effect.
 
-Open **Create** to start with a copy of the selected sound. Pick Campfire, Radio, Storm, Vinyl, Acoustic or Slowed + Reverb as the base, then adjust the mix, bass, treble and echo. Listen live with effects running. Give it a name and choose **Save scene**. Custom tiles appear first, marked with a star. Click **×** on any custom tile and confirm **Remove** to delete it. Removing the active scene returns to its base sound. Removing another scene leaves your selection alone. You can also use **Edit** to update, rename or remove a scene. **Create** always makes a separate copy. **Cancel** or **Scenes** leaves the editor without saving the draft. Closing the popup mid-edit preserves the draft locally.
+Existing custom scenes appear first, marked with a star. Select **Edit** to adjust or rename one. Click **×** and confirm **Remove** to delete a custom scene. Removing the active scene returns to its base sound.
 
 Select a scene. Drag a slider for live changes or type a value and press Enter. Values snap to supported steps. Double-click a slider to restore its default. Changes are applied live and remembered separately for each scene. Volume is shared across scenes. Radio, Vinyl, Acoustic, Slowed + Reverb and Campfire share automatic softening. Storm has its own pause switch.
 
-- **Reset** restores the selected tile's original mix (or its last saved custom mix), master volume and the visible switch. Inside Create, it restores the base sound defaults. Other scenes keep their own mixes.
+- **Reset** restores the selected tile's original mix (or its last saved custom mix), master volume and the visible switch. While editing a custom scene, it restores the base sound defaults. Other scenes keep their own mixes.
 - **Campfire** has log crackle and ambience controls. **Radio** has static and distortion controls.
 - **Slowed + Reverb** defaults to 85% speed, 45% reverb and 55% warmth. Speed ranges from 50% to 100% and lowers pitch with tempo. Reverb adds a long stereo tail. Warmth softens highs and lifts bass. Leaving the scene or stopping restores the original speed and pitch settings. Speed works on playing, audible HTML audio and video elements in the main page. Players that hide their audio, use Web Audio directly or run inside an embedded frame may only get reverb and warmth.
 - **Acoustic** models an intimate live venue. Body adjusts the lower midrange and Room blends stereo wall reflections with a soft decay. Try Effect mix 82%, Room 48% and Body 55%. Reset recalls those defaults. This processes the entire recording without isolating instruments.

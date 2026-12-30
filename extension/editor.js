@@ -5,7 +5,6 @@ const $ = id => document.getElementById(id);
 const defaults = normalize();
 
 export class SceneEditor {
-  creating = false;
   editing = false;
 
   constructor(library, commit, report) {
@@ -13,9 +12,8 @@ export class SceneEditor {
     this.settings = library.settings;
     this.commit = commit;
     for (const [id, effect] of effects) $('base').add(new Option(effect.label, id));
-    $('browse').onclick = $('cancel').onclick = () => this.browse();
-    $('create').onclick = () => this.openBuilder(false);
-    $('edit').onclick = () => this.openBuilder(true);
+    $('cancel').onclick = () => this.browse();
+    $('edit').onclick = () => this.openBuilder();
     $('base').onchange = () => {
       const scene = $('base').value;
       library.preview(scene, { ...defaults.scenes[scene], ...this.tone() });
@@ -31,7 +29,7 @@ export class SceneEditor {
     };
     $('save').onclick = () => {
       try {
-        library.save($('name').value, this.editing);
+        library.save($('name').value, true);
         this.browse();
         $('gallery').scrollTop = 0;
       } catch (error) {
@@ -41,7 +39,7 @@ export class SceneEditor {
     };
     $('remove').onclick = () => this.confirmRemoval(library.current);
     $('reset').onclick = () => {
-      if (this.creating) library.preview(this.settings.scene, {});
+      if (this.editing) library.preview(this.settings.scene, {});
       else library.reset();
       this.settings.volume = defaults.volume;
       this.settings[this.switchKey] = defaults[this.switchKey];
@@ -53,9 +51,8 @@ export class SceneEditor {
       this.changed();
     };
     const draft = library.data.draft;
-    if (draft) {
-      this.creating = true;
-      this.editing = Boolean(draft.editing);
+    if (draft?.editing) {
+      this.editing = true;
       $('name').value = draft.name;
     }
     this.render();
@@ -67,24 +64,23 @@ export class SceneEditor {
   }
 
   showSelected() {
-    if (this.creating) return;
+    if (this.editing) return;
     $('gallery').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   }
 
-  openBuilder(editing) {
-    if (this.creating) return;
-    this.creating = true;
-    this.editing = editing;
-    $('name').value = editing ? this.library.current.name : '';
+  openBuilder() {
+    if (this.editing) return;
+    this.editing = true;
+    $('name').value = this.library.current.name;
     $('note').textContent = '';
     this.render();
     $('name').focus();
   }
 
   browse(id = this.library.current.id) {
-    this.creating = this.editing = false;
+    this.editing = false;
     this.library.select(id);
-    delete this.library.data.draft;
+    if (this.library.data.draft?.editing) delete this.library.data.draft;
     $('note').textContent = '';
     this.render();
     this.showSelected();
@@ -97,14 +93,14 @@ export class SceneEditor {
 
   updateReset() {
     const { scene, volume } = this.settings;
-    const original = this.creating ? defaults.scenes[scene] : this.library.current.values;
+    const original = this.editing ? defaults.scenes[scene] : this.library.current.values;
     const modified = Object.entries(original).some(([key, value]) => this.library.values[key] !== value);
     $('reset').hidden = !modified && volume === defaults.volume &&
       this.settings[this.switchKey] === defaults[this.switchKey];
   }
 
   changed() {
-    if (this.creating) {
+    if (this.editing) {
       this.library.data.draft = { scene: this.settings.scene, values: { ...this.library.values },
         name: $('name').value, editing: this.editing };
     } else this.library.remember();
@@ -159,18 +155,16 @@ export class SceneEditor {
     const { scene } = this.settings;
     const effect = effects.get(scene);
     const custom = this.library.current.id.startsWith('user-');
-    $('gallery').hidden = this.creating;
-    $('browse').setAttribute('aria-pressed', !this.creating);
-    $('create').setAttribute('aria-pressed', this.creating);
-    for (const id of ['builder','tone','actions']) $(id).hidden = !this.creating;
-    $('edit').hidden = this.creating || !custom;
+    $('gallery').hidden = this.editing;
+    $('mixTitle').textContent = this.editing ? 'Edit scene' : this.library.current.name;
+    for (const id of ['builder','tone','actions']) $(id).hidden = !this.editing;
+    $('edit').hidden = this.editing || !custom;
     $('remove').hidden = !this.editing;
-    $('save').textContent = this.editing ? 'Save changes' : 'Save scene';
     $('base').value = scene;
-    if (!this.creating) this.gallery();
+    if (!this.editing) this.gallery();
     $('strike').hidden = !effect.prototype.strike;
     $('switchLabel').textContent = scene === 'rain'
-      ? 'Keep rain on during pauses' : 'Soften ambience on loud parts';
+      ? 'Keep rain on during pauses' : effect.id === 'slowed' ? 'Soften reverb on loud parts' : 'Soften ambience on loud parts';
     $('adapt').checked = this.settings[this.switchKey];
     const rows = controls => Object.entries(controls).map(([key, spec]) =>
       this.parameter(this.library.values, key, spec));

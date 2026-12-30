@@ -74,9 +74,9 @@ $('play').onclick = async () => {
   } catch { $('note').textContent = 'Use the player on this page to play or pause.'; }
 };
 async function init() {
-  const version = document.createElement('small');
-  version.textContent = 'v' + chrome.runtime.getManifest().version;
-  document.querySelector('header b').append(version);
+  const {name, version} = chrome.runtime.getManifest();
+  $('title').textContent = name;
+  $('version').textContent = version;
   tab = (await chrome.tabs.query({active:true,currentWindow:true}))[0].id;
   const stored = await chrome.storage.local.get('settings');
   const library = new SceneLibrary(stored.settings);
